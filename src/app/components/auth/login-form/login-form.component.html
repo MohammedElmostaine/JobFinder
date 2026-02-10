@@ -1,0 +1,83 @@
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h3 class="card-title text-center mb-4">
+      <i class="bi bi-box-arrow-in-right me-2"></i>Connexion
+    </h3>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>{{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          formControlName="email"
+          placeholder="votre@email.com"
+          [class.is-invalid]="loginForm.get('email')?.touched && loginForm.get('email')?.invalid"
+        />
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.errors) {
+          <div class="invalid-feedback">
+            @if (loginForm.get('email')?.errors?.['required']) {
+              L'email est obligatoire
+            }
+            @if (loginForm.get('email')?.errors?.['email']) {
+              Veuillez entrer un email valide
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="mb-3">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+        />
+        @if (loginForm.get('password')?.touched && loginForm.get('password')?.errors) {
+          <div class="invalid-feedback">
+            @if (loginForm.get('password')?.errors?.['required']) {
+              Le mot de passe est obligatoire
+            }
+            @if (loginForm.get('password')?.errors?.['minlength']) {
+              Le mot de passe doit contenir au moins 6 caractères
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Bouton -->
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="isLoading"
+      >
+        @if (isLoading) {
+          <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+          Connexion en cours...
+        } @else {
+          <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+        }
+      </button>
+    </form>
+
+    <div class="text-center mt-3">
+      <p class="mb-0">
+        Pas encore de compte ?
+        <a routerLink="/register" class="text-decoration-none">Créer un compte</a>
+      </p>
+    </div>
+  </div>
+</div>

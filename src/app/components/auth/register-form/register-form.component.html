@@ -1,0 +1,152 @@
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h3 class="card-title text-center mb-4">
+      <i class="bi bi-person-plus me-2"></i>Inscription
+    </h3>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>{{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+      </div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <!-- Nom -->
+      <div class="mb-3">
+        <label for="lastName" class="form-label">Nom</label>
+        <input
+          type="text"
+          class="form-control"
+          id="lastName"
+          formControlName="lastName"
+          placeholder="Votre nom"
+          [class.is-invalid]="registerForm.get('lastName')?.touched && registerForm.get('lastName')?.invalid"
+        />
+        @if (registerForm.get('lastName')?.touched && registerForm.get('lastName')?.errors) {
+          <div class="invalid-feedback">
+            @if (registerForm.get('lastName')?.errors?.['required']) {
+              Le nom est obligatoire
+            }
+            @if (registerForm.get('lastName')?.errors?.['minlength']) {
+              Le nom doit contenir au moins 2 caractères
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Prénom -->
+      <div class="mb-3">
+        <label for="firstName" class="form-label">Prénom</label>
+        <input
+          type="text"
+          class="form-control"
+          id="firstName"
+          formControlName="firstName"
+          placeholder="Votre prénom"
+          [class.is-invalid]="registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid"
+        />
+        @if (registerForm.get('firstName')?.touched && registerForm.get('firstName')?.errors) {
+          <div class="invalid-feedback">
+            @if (registerForm.get('firstName')?.errors?.['required']) {
+              Le prénom est obligatoire
+            }
+            @if (registerForm.get('firstName')?.errors?.['minlength']) {
+              Le prénom doit contenir au moins 2 caractères
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          formControlName="email"
+          placeholder="votre@email.com"
+          [class.is-invalid]="registerForm.get('email')?.touched && registerForm.get('email')?.invalid"
+        />
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.errors) {
+          <div class="invalid-feedback">
+            @if (registerForm.get('email')?.errors?.['required']) {
+              L'email est obligatoire
+            }
+            @if (registerForm.get('email')?.errors?.['email']) {
+              Veuillez entrer un email valide
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="mb-3">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password"
+          formControlName="password"
+          placeholder="Min. 6 caractères"
+          [class.is-invalid]="registerForm.get('password')?.touched && registerForm.get('password')?.invalid"
+        />
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.errors) {
+          <div class="invalid-feedback">
+            @if (registerForm.get('password')?.errors?.['required']) {
+              Le mot de passe est obligatoire
+            }
+            @if (registerForm.get('password')?.errors?.['minlength']) {
+              Le mot de passe doit contenir au moins 6 caractères
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Confirmer le mot de passe -->
+      <div class="mb-3">
+        <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+        <input
+          type="password"
+          class="form-control"
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          placeholder="Répétez le mot de passe"
+          [class.is-invalid]="(registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid) || (registerForm.get('confirmPassword')?.touched && registerForm.hasError('passwordMismatch'))"
+        />
+        @if (registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['required']) {
+          <div class="invalid-feedback">
+            La confirmation du mot de passe est obligatoire
+          </div>
+        }
+        @if (registerForm.get('confirmPassword')?.touched && registerForm.hasError('passwordMismatch')) {
+          <div class="invalid-feedback">
+            Les mots de passe ne correspondent pas
+          </div>
+        }
+      </div>
+
+      <!-- Bouton -->
+      <button
+        type="submit"
+        class="btn btn-success w-100"
+        [disabled]="isLoading"
+      >
+        @if (isLoading) {
+          <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+          Inscription en cours...
+        } @else {
+          <i class="bi bi-person-plus me-2"></i>Créer mon compte
+        }
+      </button>
+    </form>
+
+    <div class="text-center mt-3">
+      <p class="mb-0">
+        Déjà un compte ?
+        <a routerLink="/login" class="text-decoration-none">Se connecter</a>
+      </p>
+    </div>
+  </div>
+</div>
