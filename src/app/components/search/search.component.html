@@ -1,0 +1,99 @@
+<div class="container mt-4">
+  <h2 class="mb-4">
+    <i class="bi bi-search me-2 text-primary"></i>Recherche d'emplois
+  </h2>
+
+  <!-- Barre de recherche (child component) -->
+  <app-search-bar
+    [isLoading]="isLoading"
+    (search)="onSearch($event)"
+  />
+
+  <!-- Indicateur de chargement -->
+  @if (isLoading) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+        <span class="visually-hidden">Chargement...</span>
+      </div>
+      <p class="mt-3 text-muted">Recherche en cours...</p>
+    </div>
+  }
+
+  <!-- Message d'erreur -->
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">
+      <i class="bi bi-exclamation-triangle me-2"></i>{{ errorMessage }}
+    </div>
+  }
+
+  <!-- Résultats -->
+  @if (!isLoading && hasSearched) {
+    @if (jobs.length > 0) {
+      <!-- Compteur de résultats -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <p class="text-muted mb-0">
+          <strong>{{ totalResults }}</strong> résultats trouvés — Page {{ currentPage + 1 }} / {{ totalPages }}
+        </p>
+      </div>
+
+      <!-- Grille des offres (child component job-card) -->
+      <div class="row g-3">
+        @for (job of jobs; track job.id) {
+          <div class="col-md-6 col-lg-4">
+            <app-job-card
+              [job]="job"
+              [isFavorite]="isFavorite(job.id)"
+              (addToFavorites)="onAddToFavorites($event)"
+              (trackApplication)="onTrackApplication($event)"
+            />
+          </div>
+        }
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages > 1) {
+        <nav aria-label="Pagination des résultats" class="mt-4">
+          <ul class="pagination justify-content-center">
+            <!-- Précédent -->
+            <li class="page-item" [class.disabled]="currentPage === 0">
+              <button class="page-link" (click)="onPageChange(currentPage - 1)">
+                <i class="bi bi-chevron-left"></i> Précédent
+              </button>
+            </li>
+
+            <!-- Numéros de pages -->
+            @for (page of pageNumbers; track page) {
+              <li class="page-item" [class.active]="page === currentPage">
+                <button class="page-link" (click)="onPageChange(page)">
+                  {{ page + 1 }}
+                </button>
+              </li>
+            }
+
+            <!-- Suivant -->
+            <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+              <button class="page-link" (click)="onPageChange(currentPage + 1)">
+                Suivant <i class="bi bi-chevron-right"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      }
+    } @else {
+      <!-- Aucun résultat -->
+      <div class="text-center my-5">
+        <i class="bi bi-inbox display-1 text-muted"></i>
+        <p class="mt-3 text-muted fs-5">Aucune offre trouvée pour votre recherche.</p>
+        <p class="text-muted">Essayez avec un autre titre ou une localisation différente.</p>
+      </div>
+    }
+  }
+
+  <!-- Etat initial (pas encore de recherche) -->
+  @if (!isLoading && !hasSearched) {
+    <div class="text-center my-5">
+      <i class="bi bi-briefcase display-1 text-primary opacity-50"></i>
+      <p class="mt-3 text-muted fs-5">Chargement des dernières offres...</p>
+    </div>
+  }
+</div>

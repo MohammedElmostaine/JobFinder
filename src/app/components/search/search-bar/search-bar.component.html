@@ -1,0 +1,59 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form [formGroup]="searchForm" (ngSubmit)="onSubmit()">
+      <div class="row g-3">
+        <!-- Recherche par titre -->
+        <div class="col-md-5">
+          <label for="title" class="form-label fw-semibold">
+            <i class="bi bi-search me-1"></i>Recherche par titre
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            formControlName="title"
+            placeholder="Ex: Developer, Designer..."
+          />
+        </div>
+
+        <!-- Localisation -->
+        <div class="col-md-4">
+          <label for="location" class="form-label fw-semibold">
+            <i class="bi bi-geo-alt me-1"></i>Localisation
+          </label>
+          <select class="form-select" id="location" formControlName="location">
+            <option value="">Toutes les localisations</option>
+            @for (loc of locations; track loc) {
+              <option [value]="loc">{{ loc }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Boutons -->
+        <div class="col-md-3 d-flex align-items-end gap-2">
+          <button
+            type="submit"
+            class="btn btn-primary flex-grow-1"
+            [disabled]="isLoading()"
+          >
+            @if (isLoading()) {
+              <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+            } @else {
+              <i class="bi bi-search me-1"></i>
+            }
+            Rechercher
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="onClear()"
+            [disabled]="isLoading()"
+            title="Réinitialiser"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<div class="card h-100 shadow-sm border-0" [class.border-danger]="isFavorite()" [class.border-2]="isFavorite()">
+  <div class="card-body d-flex flex-column">
+    <!-- Indicateur favori -->
+    @if (isFavorite()) {
+      <div class="mb-1">
+        <span class="badge bg-danger"><i class="bi bi-heart-fill me-1"></i>Favori</span>
+      </div>
+    }
+
+    <!-- Titre du poste -->
+    <h5 class="card-title text-primary mb-1">{{ job().title }}</h5>
+
+    <!-- Entreprise -->
+    <p class="mb-1">
+      <i class="bi bi-building me-1 text-muted"></i>
+      <span class="fw-semibold">{{ job().company }}</span>
+    </p>
+
+    <!-- Localisation -->
+    <p class="mb-1 text-muted">
+      <i class="bi bi-geo-alt-fill me-1"></i>{{ job().location }}
+    </p>
+
+    <!-- Date de publication -->
+    <p class="mb-2 small text-muted">
+      <i class="bi bi-calendar me-1"></i>{{ job().publicationDate | date:'dd/MM/yyyy' }}
+    </p>
+
+    <!-- Catégorie -->
+    @if (job().category) {
+      <span class="badge bg-secondary mb-2">{{ job().category }}</span>
+    }
+
+    <!-- Description courte -->
+    <p class="card-text text-muted small flex-grow-1">
+      {{ job().description | truncate:200 }}
+    </p>
+
+    <!-- Boutons d'action -->
+    <div class="d-flex flex-wrap gap-2 mt-auto">
+      <button class="btn btn-sm btn-outline-primary" (click)="openOffer()">
+        <i class="bi bi-box-arrow-up-right me-1"></i>Voir l'offre
+      </button>
+
+      @if (isAuthenticated) {
+        <button
+          class="btn btn-sm"
+          [class]="isFavorite() ? 'btn-danger' : 'btn-outline-danger'"
+          (click)="onAddToFavorites()"
+          [disabled]="isFavorite()">
+          <i class="bi me-1" [class]="isFavorite() ? 'bi-heart-fill' : 'bi-heart'"></i>
+          {{ isFavorite() ? 'Favori' : 'Favoris' }}
+        </button>
+        <button class="btn btn-sm btn-outline-success" (click)="onTrackApplication()">
+          <i class="bi bi-clipboard-plus me-1"></i>Suivre
+        </button>
+      }
+    </div>
+  </div>
+</div>
