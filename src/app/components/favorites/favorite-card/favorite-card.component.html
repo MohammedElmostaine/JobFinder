@@ -1,0 +1,38 @@
+<div class="card h-100 shadow-sm border-0 border-start border-4 border-danger">
+  <div class="card-body d-flex flex-column">
+    <!-- Titre du poste -->
+    <h5 class="card-title text-primary mb-1">{{ favorite().title }}</h5>
+
+    <!-- Entreprise -->
+    <p class="mb-1">
+      <i class="bi bi-building me-1 text-muted"></i>
+      <span class="fw-semibold">{{ favorite().company }}</span>
+    </p>
+
+    <!-- Localisation -->
+    <p class="mb-1 text-muted">
+      <i class="bi bi-geo-alt-fill me-1"></i>{{ favorite().location }}
+    </p>
+
+    <!-- Date d'ajout -->
+    <p class="mb-2 small text-muted">
+      <i class="bi bi-calendar-plus me-1"></i>Ajouté le {{ favorite().dateAdded | date:'dd/MM/yyyy' }}
+    </p>
+
+    <!-- Source -->
+    <span class="badge bg-info mb-2 align-self-start">{{ favorite().apiSource }}</span>
+
+    <!-- Boutons d'action -->
+    <div class="d-flex flex-wrap gap-2 mt-auto">
+      <button class="btn btn-sm btn-outline-primary" (click)="openOffer()">
+        <i class="bi bi-box-arrow-up-right me-1"></i>Voir l'offre
+      </button>
+      <button class="btn btn-sm btn-outline-success" (click)="onTrack()">
+        <i class="bi bi-clipboard-plus me-1"></i>Postuler
+      </button>
+      <button class="btn btn-sm btn-danger" (click)="onRemove()">
+        <i class="bi bi-heart-fill me-1"></i>Retirer
+      </button>
+    </div>
+  </div>
+</div>
