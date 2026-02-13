@@ -1,0 +1,84 @@
+<div class="container mt-4">
+  <h2 class="mb-4">
+    <i class="bi bi-clipboard-check me-2 text-success"></i>Mes Candidatures
+  </h2>
+
+  <!-- Indicateur de chargement -->
+  @if (isLoading) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;">
+        <span class="visually-hidden">Chargement...</span>
+      </div>
+      <p class="mt-3 text-muted">Chargement de vos candidatures...</p>
+    </div>
+  }
+
+  <!-- Message d'erreur -->
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">
+      <i class="bi bi-exclamation-triangle me-2"></i>{{ errorMessage }}
+    </div>
+  }
+
+  @if (!isLoading) {
+    @if (applications.length > 0) {
+      <!-- Statistiques et filtres -->
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <button
+          class="btn btn-sm"
+          [class]="filterStatus === 'all' ? 'btn-primary' : 'btn-outline-primary'"
+          (click)="onFilterChange('all')">
+          Toutes ({{ applications.length }})
+        </button>
+        <button
+          class="btn btn-sm"
+          [class]="filterStatus === 'en_attente' ? 'btn-warning' : 'btn-outline-warning'"
+          (click)="onFilterChange('en_attente')">
+          En attente ({{ countByStatus.enAttente }})
+        </button>
+        <button
+          class="btn btn-sm"
+          [class]="filterStatus === 'accepté' ? 'btn-success' : 'btn-outline-success'"
+          (click)="onFilterChange('accepté')">
+          Acceptées ({{ countByStatus.accepte }})
+        </button>
+        <button
+          class="btn btn-sm"
+          [class]="filterStatus === 'refusé' ? 'btn-danger' : 'btn-outline-danger'"
+          (click)="onFilterChange('refusé')">
+          Refusées ({{ countByStatus.refuse }})
+        </button>
+      </div>
+
+      <!-- Grille de candidatures -->
+      <div class="row g-3">
+        @for (app of filteredApplications; track app.id) {
+          <div class="col-md-6 col-lg-4">
+            <app-application-card
+              [application]="app"
+              (removeApplication)="onRemoveApplication($event)"
+              (updateStatus)="onUpdateStatus($event)"
+              (updateNotes)="onUpdateNotes($event)"
+            />
+          </div>
+        }
+      </div>
+
+      @if (filteredApplications.length === 0) {
+        <div class="text-center my-4">
+          <p class="text-muted">Aucune candidature avec ce statut.</p>
+        </div>
+      }
+    } @else {
+      <!-- Aucune candidature -->
+      <div class="text-center my-5">
+        <i class="bi bi-clipboard display-1 text-muted"></i>
+        <p class="mt-3 text-muted fs-5">Vous n'avez pas encore de candidatures.</p>
+        <p class="text-muted">Recherchez des offres et suivez vos candidatures !</p>
+        <a routerLink="/search" class="btn btn-primary">
+          <i class="bi bi-search me-2"></i>Rechercher des offres
+        </a>
+      </div>
+    }
+  }
+</div>
