@@ -1,0 +1,145 @@
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="card-title mb-0">
+        <i class="bi bi-person-circle me-2"></i>Mon Profil
+      </h3>
+      <button
+        class="btn btn-sm"
+        [class]="isEditing ? 'btn-outline-secondary' : 'btn-outline-primary'"
+        (click)="toggleEdit()"
+      >
+        @if (isEditing) {
+          <i class="bi bi-x-lg me-1"></i>Annuler
+        } @else {
+          <i class="bi bi-pencil me-1"></i>Modifier
+        }
+      </button>
+    </div>
+
+    @if (successMessage) {
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>{{ successMessage }}
+        <button type="button" class="btn-close" (click)="successMessage = ''" aria-label="Close"></button>
+      </div>
+    }
+
+    @if (!isEditing) {
+      <!-- Mode lecture -->
+      <div class="mb-3">
+        <label class="form-label text-muted fw-semibold">Nom</label>
+        <p class="form-control-plaintext">{{ user().lastName }}</p>
+      </div>
+      <div class="mb-3">
+        <label class="form-label text-muted fw-semibold">Prénom</label>
+        <p class="form-control-plaintext">{{ user().firstName }}</p>
+      </div>
+      <div class="mb-3">
+        <label class="form-label text-muted fw-semibold">Email</label>
+        <p class="form-control-plaintext">{{ user().email }}</p>
+      </div>
+    } @else {
+      <!-- Mode édition -->
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="lastName" class="form-label">Nom</label>
+          <input
+            type="text"
+            class="form-control"
+            id="lastName"
+            formControlName="lastName"
+            [class.is-invalid]="profileForm.get('lastName')?.touched && profileForm.get('lastName')?.invalid"
+          />
+          @if (profileForm.get('lastName')?.touched && profileForm.get('lastName')?.errors) {
+            <div class="invalid-feedback">
+              @if (profileForm.get('lastName')?.errors?.['required']) { Le nom est obligatoire }
+              @if (profileForm.get('lastName')?.errors?.['minlength']) { Min. 2 caractères }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="firstName" class="form-label">Prénom</label>
+          <input
+            type="text"
+            class="form-control"
+            id="firstName"
+            formControlName="firstName"
+            [class.is-invalid]="profileForm.get('firstName')?.touched && profileForm.get('firstName')?.invalid"
+          />
+          @if (profileForm.get('firstName')?.touched && profileForm.get('firstName')?.errors) {
+            <div class="invalid-feedback">
+              @if (profileForm.get('firstName')?.errors?.['required']) { Le prénom est obligatoire }
+              @if (profileForm.get('firstName')?.errors?.['minlength']) { Min. 2 caractères }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="profileEmail" class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            id="profileEmail"
+            formControlName="email"
+            [class.is-invalid]="profileForm.get('email')?.touched && profileForm.get('email')?.invalid"
+          />
+          @if (profileForm.get('email')?.touched && profileForm.get('email')?.errors) {
+            <div class="invalid-feedback">
+              @if (profileForm.get('email')?.errors?.['required']) { L'email est obligatoire }
+              @if (profileForm.get('email')?.errors?.['email']) { Email invalide }
+            </div>
+          }
+        </div>
+
+        <!-- Toggle pour changer le mot de passe -->
+        <div class="mb-3">
+          <button type="button" class="btn btn-link p-0 text-decoration-none" (click)="togglePasswordFields()">
+            @if (showPasswordFields) {
+              <i class="bi bi-chevron-up me-1"></i>Masquer le changement de mot de passe
+            } @else {
+              <i class="bi bi-key me-1"></i>Changer le mot de passe
+            }
+          </button>
+        </div>
+
+        @if (showPasswordFields) {
+          <div class="mb-3">
+            <label for="newPassword" class="form-label">Nouveau mot de passe</label>
+            <input
+              type="password"
+              class="form-control"
+              id="newPassword"
+              formControlName="password"
+              placeholder="Min. 6 caractères"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="confirmNewPassword" class="form-label">Confirmer le nouveau mot de passe</label>
+            <input
+              type="password"
+              class="form-control"
+              id="confirmNewPassword"
+              formControlName="confirmPassword"
+              placeholder="Répétez le mot de passe"
+            />
+          </div>
+        }
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary flex-grow-1">
+            <i class="bi bi-check-lg me-1"></i>Enregistrer
+          </button>
+        </div>
+      </form>
+
+      <!-- Supprimer le compte -->
+      <hr class="my-4" />
+      <div class="text-center">
+        <button class="btn btn-outline-danger btn-sm" (click)="onDelete()">
+          <i class="bi bi-trash me-1"></i>Supprimer mon compte
+        </button>
+      </div>
+    }
+  </div>
+</div>
